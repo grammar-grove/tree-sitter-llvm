@@ -1,87 +1,35 @@
-Tree-sitter LLVM
+# tree-sitter-llvm
 
-A Tree-sitter grammar for LLVM IR assembly (.ll). This parser aims to closely follow LLVM's textual IR as parsed by LLParser, including modules, functions, types, instructions, attributes, metadata, and more.
+[![CI](https://github.com/grammar-grove/tree-sitter-llvm/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-llvm/actions/workflows/ci.yml)
 
-Highlights and captures are provided in queries/highlights.scm.
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for LLVM IR, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-Installation
-- Node.js
-  - npm install tree-sitter-llvm
-  - Usage:
-    - const Parser = require('tree-sitter');
-    - const llvm = require('tree-sitter-llvm');
-    - const parser = new Parser();
-    - parser.setLanguage(llvm);
-    - const tree = parser.parse('%x = alloca i32');
+## Origin
 
-- Rust
-  - Cargo.toml:
-    - tree-sitter-llvm = "1.1.0"
-  - Usage:
-    - let mut parser = tree_sitter::Parser::new();
-    - let language = tree_sitter_llvm::LANGUAGE;
-    - parser.set_language(&language.into()).unwrap();
+Forked from [benwilliamgraham/tree-sitter-llvm](https://github.com/benwilliamgraham/tree-sitter-llvm) and detached from its fork network. Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-- Python (tree-sitter >= 0.25)
-  - pip install tree-sitter-llvm
-  - Usage:
-    - from tree_sitter import Language, Parser
-    - import tree_sitter_llvm
-    - parser = Parser()
-    - parser.set_language(Language(tree_sitter_llvm.language()))
+## Use
 
-- C
-  - Include bindings/c/tree-sitter-llvm.h and link the generated parser in src/.
-  - The language symbol is: const TSLanguage *tree_sitter_llvm(void);
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-- Go
-  - The binding is in bindings/go. Example with go-tree-sitter:
-    - import (
-      - "github.com/tree-sitter/go-tree-sitter"
-      - llvm "path/to/this/repo/bindings/go"
-      - )
-    - parser := sitter.NewParser()
-    - parser.SetLanguage(sitter.NewLanguage(llvm.Language()))
+## Develop
 
-- Swift (SwiftPM)
-  - Add this repository as a dependency and use TreeSitterLlvm target.
-  - Example:
-    - import SwiftTreeSitter
-    - import TreeSitterLlvm
-    - let parser = Parser()
-    - let language = Language(language: tree_sitter_llvm())
-    - try parser.setLanguage(language)
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-Status and scope
-- Language name: llvm (as used by grammar.js)
-- Targets LLVM IR textual format (.ll). MIR is out of scope.
-- Grammar rules are modeled after LLVM's LLParser constructs (target definitions, declarations/definitions, instructions incl. alloca, getelementptr, phi, cmpxchg, atomicrmw, br; comdat; metadata; summaries; attributes; etc.).
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
 
-Queries
-- queries/highlights.scm contains basic highlighting captures for common editors that consume Tree-sitter queries.
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-Development
-- Prerequisites: Node.js, npm, and tree-sitter-cli (npx tree-sitter works via devDependencies)
-- Generate/rebuild parser C sources:
-  - npx tree-sitter generate
-- Run grammar tests (corpus under test/corpus):
-  - npx tree-sitter test
-- Rust tests (ensures the language loads):
-  - cargo test
-- Python tests:
-  - pip install -e .[core]
-  - pytest bindings/python/tests
-- Swift tests:
-  - swift test
+## License
 
-Example
-- See example/ and test/corpus for sample LLVM IR snippets and expected parses.
-
-Contributing
-- Issues and PRs are welcome. Please run tree-sitter tests and format code before submitting.
-
-License
-- MIT (see LICENSE)
-
-Acknowledgements
-- Based on LLVM's existing bindings and textual IR structure: https://github.com/llvm/llvm-project/blob/main/llvm/utils/
+[MIT](LICENSE), with the upstream copyright retained.

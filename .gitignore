@@ -1,5 +1,14 @@
 node_modules/
-*.a
+build/
+tmp/
+__pycache__/
+*.so
+*.dylib
+*.dll
 *.o
-*.pc
-/target
+*.obj
+*.wasm
+*.log
+log.html
+.DS_Store
+/poly.local.toml

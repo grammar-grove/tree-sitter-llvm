@@ -3687,11 +3687,11 @@
   },
   {
     "type": "float",
-    "named": true
+    "named": false
   },
   {
     "type": "float",
-    "named": false
+    "named": true
   },
   {
     "type": "fmul",
@@ -3855,11 +3855,11 @@
   },
   {
     "type": "label",
-    "named": true
+    "named": false
   },
   {
     "type": "label",
-    "named": false
+    "named": true
   },
   {
     "type": "landingpad",
